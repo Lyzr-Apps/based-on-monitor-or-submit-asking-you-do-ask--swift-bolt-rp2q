@@ -1,0 +1,46 @@
+{
+  "workflow_name": "Omni-Channel Customer Service Hub",
+  "pattern": "manager-subagent",
+  "agents": {
+    "ticket_router_manager": {
+      "agent_id": "6990528bf08787f6b6a41af9",
+      "name": "Ticket Router Manager",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_FETCH_EMAILS", "GMAIL_SEND_EMAIL"],
+      "managed_agents": ["6990525f7db6592ef2dc726f", "6990525f5a597fb7f726faae"],
+      "response_schema_file": "response_schemas/ticket_router_manager_response.json"
+    },
+    "priority_classifier": {
+      "agent_id": "6990525f7db6592ef2dc726f",
+      "name": "Priority Classifier Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "response_schema_file": "response_schemas/priority_classifier_agent_response.json"
+    },
+    "assignment_engine": {
+      "agent_id": "6990525f5a597fb7f726faae",
+      "name": "Assignment Engine Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "response_schema_file": "response_schemas/assignment_engine_agent_response.json"
+    }
+  },
+  "primary_agent_id": "6990528bf08787f6b6a41af9",
+  "all_agent_ids": [
+    "6990528bf08787f6b6a41af9",
+    "6990525f7db6592ef2dc726f",
+    "6990525f5a597fb7f726faae"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "agent_name": "Ticket Router Manager",
+  "agent_id": "6990528bf08787f6b6a41af9",
+  "description": "Coordinates priority classification and agent assignment, aggregates results to produce final ticket routing decision",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_schema": {
+    "result": {
+      "ticket_id": "string",
+      "ticket_subject": "string",
+      "ticket_channel": "string",
+      "priority_level": "string",
+      "priority_confidence": "number",
+      "priority_reasoning": "string",
+      "assigned_agent_name": "string",
+      "assigned_agent_id": "string",
+      "assignment_reasoning": "string",
+      "agent_seniority": "string",
+      "status": "string",
+      "processing_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "ticket_id": "TKT-20260214-001",
+      "ticket_subject": "Production database is down",
+      "ticket_channel": "email",
+      "priority_level": "critical",
+      "priority_confidence": 0.97,
+      "priority_reasoning": "System outage affecting production environment with potential data loss and revenue impact",
+      "assigned_agent_name": "Sarah Chen",
+      "assigned_agent_id": "AGT-SR-001",
+      "assignment_reasoning": "Senior agent with lowest current workload, experienced with infrastructure issues",
+      "agent_seniority": "senior",
+      "status": "escalated",
+      "processing_summary": "Critical ticket routed to senior agent Sarah Chen. Database outage requires immediate attention. Escalated for priority handling."
+    }
+  }
+}

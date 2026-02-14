@@ -1,0 +1,27 @@
+{
+  "agent_name": "Assignment Engine Agent",
+  "agent_id": "6990525f5a597fb7f726faae",
+  "description": "Evaluates team member availability, current workload, and seniority level to determine optimal agent assignment based on ticket priority",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_schema": {
+    "result": {
+      "assigned_agent_name": "string",
+      "assigned_agent_id": "string",
+      "assignment_reasoning": "string",
+      "agent_current_workload": "number",
+      "agent_seniority": "string",
+      "alternative_agent": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "assigned_agent_name": "Sarah Chen",
+      "assigned_agent_id": "AGT-SR-001",
+      "assignment_reasoning": "Senior agent with lowest workload (2 active tickets), experienced with database and infrastructure issues",
+      "agent_current_workload": 2,
+      "agent_seniority": "senior",
+      "alternative_agent": "Michael Torres (Senior, 3 active tickets)"
+    }
+  }
+}

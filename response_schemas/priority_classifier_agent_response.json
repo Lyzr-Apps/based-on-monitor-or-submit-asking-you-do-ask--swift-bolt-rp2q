@@ -1,0 +1,25 @@
+{
+  "agent_name": "Priority Classifier Agent",
+  "agent_id": "6990525f7db6592ef2dc726f",
+  "description": "Analyzes ticket content, customer sentiment, and keywords to classify urgency level (critical/high/medium/low)",
+  "agent_type": "json",
+  "accessor": "result",
+  "response_schema": {
+    "result": {
+      "priority_level": "string",
+      "confidence_score": "number",
+      "reasoning": "string",
+      "keywords_detected": ["string"],
+      "sentiment": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "priority_level": "critical",
+      "confidence_score": 0.95,
+      "reasoning": "Ticket mentions production database outage with potential data loss, indicating a critical system failure requiring immediate attention",
+      "keywords_detected": ["database", "outage", "production", "data loss", "down"],
+      "sentiment": "frustrated"
+    }
+  }
+}
